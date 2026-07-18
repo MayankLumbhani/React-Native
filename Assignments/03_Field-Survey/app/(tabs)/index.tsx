@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import AppHeader from "../../components/AppHeader";
 import QuickActionCard from "../../components/QuickActionCard";
 import RecentSurveyCard from "../../components/RecentSurveyCard";
+import { router } from "expo-router";
 
 export default function Dashboard() {
   return (
@@ -29,25 +30,25 @@ export default function Dashboard() {
           <QuickActionCard
             title="Survey"
             icon="document-text"
-            onPress={() => {}}
+            onPress={() => router.push("/(tabs)/survey")}
           />
 
           <QuickActionCard
             title="Camera"
             icon="camera"
-            onPress={() => {}}
+            onPress={() => router.push("/camera")}
           />
 
           <QuickActionCard
             title="Location"
             icon="location"
-            onPress={() => {}}
+            onPress={() => router.push("/location")}
           />
 
           <QuickActionCard
             title="Contacts"
             icon="people"
-            onPress={() => {}}
+            onPress={() => router.push("/contacts")}
           />
         </View>
 
