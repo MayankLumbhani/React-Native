@@ -1,0 +1,50 @@
+# TS to JS Migration Scope
+
+Here is the complete list of [.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/expo-env.d.ts) and [.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/app/_layout.tsx) files discovered in the project that need to be migrated to [.js](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/eslint.config.js) and [.jsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/app/camera.jsx).
+
+### Types & Context (To convert first)
+- [types/survey.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/types/survey.ts)
+- [context/SurveyContext.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/context/SurveyContext.tsx)
+
+*Additional configuration files:*
+- [constants/appConfig.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/constants/appConfig.ts)
+- [constants/theme.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/constants/theme.ts)
+
+### Hooks
+- [hooks/use-color-scheme.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/hooks/use-color-scheme.ts)
+- [hooks/use-color-scheme.web.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/hooks/use-color-scheme.web.ts)
+- [hooks/use-theme-color.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/hooks/use-theme-color.ts)
+
+### Components
+- [components/AppHeader.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/AppHeader.tsx)
+- [components/ConfirmDialog.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/ConfirmDialog.ts)
+- [components/ContactAvatar.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/ContactAvatar.tsx)
+- [components/EmptyState.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/EmptyState.tsx)
+- [components/QuickActionCard.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/QuickActionCard.tsx)
+- [components/SurveyCard.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/SurveyCard.tsx)
+- [components/SurveyInput.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/SurveyInput.tsx)
+
+### App (Routing)
+- [app/_layout.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/app/_layout.tsx)
+- `app/(drawer)/_layout.tsx`
+- `app/(drawer)/camera.tsx`
+- `app/(drawer)/clipboard.tsx`
+- `app/(drawer)/contacts.tsx`
+- `app/(drawer)/location.tsx`
+- `app/(drawer)/settings.tsx`
+- `app/(drawer)/(tabs)/_layout.tsx`
+- `app/(drawer)/(tabs)/dashboard.tsx`
+- `app/(drawer)/(tabs)/history.tsx`
+- `app/(drawer)/(tabs)/new-survey.tsx`
+- `app/(drawer)/(tabs)/profile.tsx`
+- `app/survey/[id].tsx`
+
+### Miscellaneous
+- [expo-env.d.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/expo-env.d.ts) (This can simply be deleted instead of converted, as it is uniquely for TS typings in Expo)
+
+## Migration Strategy
+1. **Types, Context, and Constants** will be migrated first (types will be converted to JSDoc to preserve editor intelligence without TypeScript).
+2. **Hooks** will be migrated next.
+3. **Components** will be converted by stripping `React.FC` and all prop typing interfaces.
+4. **App** routes will be converted last, ensuring all explicit imports to [.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/expo-env.d.ts) / [.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/app/_layout.tsx) (if any exist) are corrected, and keeping the Expo file-based structure perfectly intact.
+5. Finally, we will adapt [tsconfig.json](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/tsconfig.json), [package.json](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/package.json), etc and ensure a clean boot with Expo.

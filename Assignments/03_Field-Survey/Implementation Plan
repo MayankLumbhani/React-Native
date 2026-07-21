@@ -1,0 +1,153 @@
+# Smart Field Survey & Inspection App — Implementation Plan
+
+Existing `03_Field-Survey` project uses Expo SDK 54 with basic bottom tabs, partial Camera/Location screens (JSX), and stub components. We will restructure and build out the full spec module-by-module, converting everything to TypeScript.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The spec says Expo SDK 51/52, but the existing project is already on **Expo SDK 54**. This is newer and fully compatible with Expo Go — I will keep SDK 54.
+
+> [!IMPORTANT]
+> The spec suggests `.tsx` files throughout. The existing screens are `.jsx`. I will create new `.tsx` files and delete the old `.jsx` ones as each module is built.
+
+> [!IMPORTANT]
+> I need your **name** and **enrollment/roll number** for the student details on Dashboard and Profile screens. I'll use placeholder text that you can easily replace.
+
+---
+
+## Step 1 — Foundation (Build Order Steps 1–4)
+
+Install missing dependency, create types/context/constants, restructure navigation (Drawer > Tabs), and build all reusable components.
+
+### Dependencies
+
+#### [MODIFY] [package.json](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/package.json)
+- Install `@react-native-async-storage/async-storage` via `npx expo install`
+
+---
+
+### Types & Constants
+
+#### [NEW] [survey.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/types/survey.ts)
+- `Priority` type, `Survey` interface as per spec
+
+#### [NEW] [appConfig.ts](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/constants/appConfig.ts)
+- Student name, roll number, course, app version constants
+
+---
+
+### Context
+
+#### [NEW] [SurveyContext.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/context/SurveyContext.tsx)
+- React context + provider with `surveys`, `addSurvey`, `updateSurvey`, `deleteSurvey`, `getSurveyById`, `draftSurvey`, `setDraftSurvey`
+- AsyncStorage sync under key `"surveys"`
+- Load surveys on mount
+
+---
+
+### Navigation Restructure
+
+#### [MODIFY] [_layout.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/app/_layout.tsx)
+- Wrap entire app in `SurveyProvider`
+- Use `GestureHandlerRootView` for Drawer compatibility
+- Stack with `(drawer)` group + `survey/[id]` route
+
+#### [NEW] [(drawer)/_layout.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/app/(drawer)/_layout.tsx)
+- Drawer navigator with items: Dashboard (→ tabs), Camera, Contacts, Location, Clipboard, Settings
+
+#### [MODIFY → MOVE] [(tabs)/_layout.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/app/(drawer)/(tabs)/_layout.tsx)
+- Move existing tabs inside `(drawer)`, rename `index` tab to `dashboard`
+- 4 tabs: Dashboard, New Survey, History, Profile
+
+#### File moves:
+- `app/(tabs)/*` → `app/(drawer)/(tabs)/*`
+- `app/camera.jsx` → `app/(drawer)/camera.tsx`
+- `app/contacts.jsx` → `app/(drawer)/contacts.tsx`
+- `app/location.jsx` → `app/(drawer)/location.tsx`
+
+#### [NEW] files:
+- `app/(drawer)/clipboard.tsx` — stub
+- `app/(drawer)/settings.tsx` — stub
+- `app/survey/[id].tsx` — stub
+
+---
+
+### Reusable Components (all TSX)
+
+#### [MODIFY] [AppHeader.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/AppHeader.tsx)
+- Add drawer toggle icon (hamburger), optional back button, consistent SafeAreaView padding
+- TypeScript props
+
+#### [MODIFY] [QuickActionCard.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/QuickActionCard.tsx)
+- Convert to TypeScript
+
+#### [NEW] [SurveyCard.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/SurveyCard.tsx)
+- Site name, client name, priority badge (color-coded), date, optional thumbnail
+
+#### [NEW] [EmptyState.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/EmptyState.tsx)
+- Icon + message + optional CTA button
+
+#### [NEW] [ContactAvatar.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/ContactAvatar.tsx)
+- Circular initial avatar with deterministic background color
+
+#### [NEW] [ConfirmDialog.tsx](file:///c:/Users/MAYANK/OneDrive/Desktop/React-Native/Assignments/03_Field-Survey/components/ConfirmDialog.tsx)
+- `Alert.alert` convenience wrapper
+
+#### [DELETE] Old JSX component files (replaced by TSX versions)
+
+---
+
+## Steps 5–14 — Module Screens (built incrementally after Step 1 approval)
+
+Each module will be a separate step per the spec's "module by module" instruction. Summary:
+
+| Step | Module | Key file(s) |
+|------|--------|-------------|
+| 5 | Dashboard | `(drawer)/(tabs)/dashboard.tsx` |
+| 6 | Create Survey | `(drawer)/(tabs)/new-survey.tsx` |
+| 7 | Camera | `(drawer)/camera.tsx` |
+| 8 | Location | `(drawer)/location.tsx` |
+| 9 | Contacts | `(drawer)/contacts.tsx` |
+| 10 | Clipboard | `(drawer)/clipboard.tsx` |
+| 11 | Survey Preview | `survey/[id].tsx` |
+| 12 | Survey History | `(drawer)/(tabs)/history.tsx` |
+| 13 | Profile + Settings | `profile.tsx`, `settings.tsx` |
+| 14 | Final polish | All files |
+
+---
+
+## Verification Plan
+
+### Manual Testing (on each step)
+1. Run `npx expo start` from the `03_Field-Survey` directory
+2. Scan QR code with Expo Go on Android device (same WiFi / hotspot)
+3. Verify:
+   - Drawer opens from hamburger icon
+   - All bottom tabs are visible and navigable
+   - All drawer items navigate correctly
+   - No crash on any screen
+
+### After Step 1 specifically, verify:
+- App launches without errors in Expo Go
+- Drawer nav slides open, shows all menu items
+- Bottom tabs display 4 tabs (Dashboard, New Survey, History, Profile)
+- Dashboard shows empty state (no surveys yet)
+- Quick Action Cards navigate to Camera, Location, Contacts screens
+
+---
+
+## Phase 6 — Layout & Usability Bug Fixes
+
+### Bug 1: Fix Survey History scrolling and SurveyCard layout
+- Modify `components/SurveyCard.jsx` to replace the vertical stretched row with a clean vertical column split:
+  - `cardHeader`: Row containing the priority badge on the left and delete button on the right (if present).
+  - `cardBody`: Row containing thumbnail image/placeholder and site details.
+  - Remove circular height dependency (`rightActions` style with `height: '100%'`).
+- Add `style={{ flex: 1 }}` explicitly to the `FlatList` in `app/(drawer)/(tabs)/history.jsx` to assert correct scroll bounds.
+
+### Bug 2: Fix Settings text wrapping
+- Update stylesheet in `app/(drawer)/settings.jsx`:
+  - `row`: change alignment to `alignItems: 'flex-start'`.
+  - `label`: set `flex: 1` to constrain width.
+  - `value`: set `flex: 2` and `textAlign: 'right'` to permit text wrap while keeping layout aligned.
+
