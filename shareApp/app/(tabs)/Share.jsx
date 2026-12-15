@@ -1,7 +1,5 @@
 import React from "react";
 import { View, Button, Share, Text } from "react-native";
-import * as Sharing from "expo-sharing";
-import * as ImagePicker from "expo-image-picker";
 
 export default function ShareScreen() {
 

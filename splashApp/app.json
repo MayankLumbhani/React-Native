@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "splashApp",
+    "slug": "splashApp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "splashapp",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/expo.icon"
+    },
+    "android": {
+      
+      "predictiveBackGestureEnabled": false,
+      "package": "com.mayanklumbhani.splashApp"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "https://img.icons8.com/m_rounded/1200/cash-app.jpg",
+          "imageWidth": 76
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "6085f72a-e5dc-438a-bb0c-f267d58051c6"
+      }
+    }
+  }
+}
+

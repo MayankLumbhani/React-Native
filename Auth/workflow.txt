@@ -1,0 +1,45 @@
+Based on your current state, here's the complete picture: your scaffold exists (Express + Mongoose running on port 3000), but all the auth logic is empty — controller, routes, middleware are empty folders, and your User.js model is actually broken.
+Here is the full backend workflow in the correct order:
+Backend Workflow
+
+Step 1 — Fix the User model (src/model/User.js)
+Your model currently has errors (Type: instead of type:, require: instead of required:, undefined email reference — it would crash on load). The model must have:
+- username, email, password fields with proper types/required flags
+- pre('save') hook to hash password with bcrypt
+- comparePassword() method to verify login
+
+Step 2 — Install required packages
+- jsonwebtoken — generate/verify JWTs
+- bcryptjs — password hashing
+- cors — needed later for React Native/API clients to call your server
+- (optional: helmet for security headers, cookie-parser if you store refresh token in cookie)
+
+Step 3 — Add JWT variables to .env
+Add JWT_SECRET, JWT_ACCESS_EXPIRES (e.g. 15m-1h), JWT_REFRESH_EXPIRES (e.g. 7d).
+Step 4 — Create the auth service (src/service/)
+Functions like generateAccessToken(user), generateRefreshToken(user), verifyToken(token).
+
+Step 5 — Create middleware (src/middleware/)
+- authMiddleware — reads Authorization: Bearer <token>, verifies JWT, attaches user to request
+- Global error handler + 404 not-found handler
+
+Step 6 — Implement the controller (src/controller/auth.controller.js)
+Functions for:
+- register — check if email exists, hash password, create user, return tokens
+- login — find user, comparePassword, return tokens
+- refreshToken — validate refresh token, issue new access token
+- logout — invalidate refresh token
+- me / getProfile — return logged-in user data (this is your "protected route" test)
+
+Step 7 — Create routes (src/route/)
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/refresh
+- POST /api/auth/logout
+- GET /api/auth/me (protected by middleware)
+Step 8 — Wire everything in src/app.js
+Mount /api/auth routes, add cors(), add error handler, add 404 handler.
+Step 9 — Test the full flow with Postman
+Register → login (get token) → hit /me with Bearer token → verify protected route rejects invalid/expired tokens → refresh token flow.
+Your immediate next step: Step 1 — fix the User model, then Step 2 installs the packages, and so on.
+Once Steps 1–9 are done and every endpoint returns correctly in Postman, then we start the React Native frontend and connect it using the same endpoints. Tell me to start Step 1 whenever you're ready.
